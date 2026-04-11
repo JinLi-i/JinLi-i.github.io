@@ -31,10 +31,20 @@ const publicationData = [
         category: "Trustworthy Representation Learning",
         papers: [
             {
+                title: "RES-MR: Risk-Aware Reasoning for Explainable and Safe Medication Recommendation",
+                authors: ["Cong Wang*", "Jin Li*", "Shoujin Wang", "Yishuo Li", "Huilin Gu", "Wenpeng Lu"],
+                venue: "SIGIR 2026",
+                badges: [{ text: "CORE A*", type: "core-a-star" }],
+                tldr: "TL;DR: A risk-aware medication recommendation framework that uses a two-stage LLM training paradigm to generate verifiable clinical explanations while dynamically balancing therapeutic efficacy with personalized safety boundaries."
+            },
+            {
                 title: "Steering Diffusion Models Towards Credible Content Recommendation",
                 authors: ["Zhuo Cai", "Shoujin Wang", "Jin Li", "Peilin Zhou", "Victor W. Chu", "Fang Chen", "Tianqing Zhu", "Charu C. Aggarwal"],
                 venue: "ICLR 2026",
                 badges: [{ text: "CORE A*", type: "core-a-star" }],
+                links: [
+                    { text: "Paper", url: "https://openreview.net/pdf?id=gcT2BCGcZJ", type: "paper" },
+                ],
                 tldr: "TL;DR: A novel diffusion-based model tailored for credible content recommendation."
             },
             {
@@ -189,8 +199,15 @@ function renderPublications() {
         category.papers.forEach(paper => {
             // Format authors
             const authorsHtml = paper.authors.map(author => {
-                return author === "Jin Li" ? `<strong>${author}</strong>` : author;
+                if (author.startsWith("Jin Li")) {
+                    return author.replace("Jin Li", "<strong>Jin Li</strong>");
+                }
+                return author;
             }).join(', ');
+
+            // Equal Contribution Note
+            const hasEqualContrib = paper.authors.some(author => author.includes('*'));
+            const equalContribHtml = hasEqualContrib ? ` <span style="font-size: 0.9em; color: var(--text-muted); margin-left: 0.5rem;">(* Equal contribution)</span>` : '';
 
             // Badges
             let badgesHtml = '';
@@ -215,7 +232,7 @@ function renderPublications() {
             html += `
                 <div class="publication-item">
                     <div class="pub-title">${paper.title}</div>
-                    <div class="pub-authors">${authorsHtml}</div>
+                    <div class="pub-authors">${authorsHtml}${equalContribHtml}</div>
                     <div class="pub-venue">${paper.venue} ${badgesHtml} ${linksHtml}</div>
                     ${tldrHtml}
                 </div>
