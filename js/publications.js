@@ -28,24 +28,15 @@
 
 const publicationData = [
     {
-        category: "Trustworthy Representation Learning",
+        category: "Trustworthy Machine Learning",
         papers: [
             {
-                title: "RES-MR: Risk-Aware Reasoning for Explainable and Safe Medication Recommendation",
-                authors: ["Cong Wang*", "Jin Li*", "Shoujin Wang", "Yishuo Li", "Huilin Gu", "Wenpeng Lu"],
-                venue: "SIGIR 2026",
+                id: "iclr-2027-bias",
+                title: "Understanding and Mitigating Bias in MLLM-based Recommender Systems",
+                authors: ["Jin Li", "Shoujin Wang", "Vahid Naghshin", "Siqi Pan"],
+                venue: "ICLR 2027",
                 badges: [{ text: "CORE A*", type: "core-a-star" }],
-                tldr: "TL;DR: A risk-aware medication recommendation framework that uses a two-stage LLM training paradigm to generate verifiable clinical explanations while dynamically balancing therapeutic efficacy with personalized safety boundaries."
-            },
-            {
-                title: "Steering Diffusion Models Towards Credible Content Recommendation",
-                authors: ["Zhuo Cai", "Shoujin Wang", "Jin Li", "Peilin Zhou", "Victor W. Chu", "Fang Chen", "Tianqing Zhu", "Charu C. Aggarwal"],
-                venue: "ICLR 2026",
-                badges: [{ text: "CORE A*", type: "core-a-star" }],
-                links: [
-                    { text: "Paper", url: "https://openreview.net/pdf?id=gcT2BCGcZJ", type: "paper" },
-                ],
-                tldr: "TL;DR: A novel diffusion-based model tailored for credible content recommendation."
+                tldr: "TL;DR: A novel debiasing framework identify and mitigate the root causes of bias in multimodal LLM-based recommender systems."
             },
             {
                 title: "Towards Fair Large Language Model-based Recommender Systems without Costly Retraining",
@@ -78,6 +69,37 @@ const publicationData = [
                     { text: "Code", url: "https://github.com/JinLi-i/MoDiCF", type: "code" }
                 ],
                 tldr: "TL;DR: Identifying and alleviating the fairness issue in incomplete multimodal RSs using diffusion generation and causal inference."
+            },
+            {
+                title: "BEAM: An Evidence Alignment Framework for Boundary-Aware Medication Recommendation",
+                authors: ["Lianghao Yu*", "Jin Li*", "Min Xiao", "Cong Wan", "Ruifeng Xu", "Wenpeng Lu"],
+                venue: "AAAI 2027",
+                badges: [{ text: "CORE A*", type: "core-a-star" }],
+                tldr: "TL;DR: A boundary-aware medication recommendation framework that aligns LLM reasoning with patient-specific clinical evidence to refine uncertain predictions and improve the accuracy–safety trade-off."
+            },
+            {
+                title: "HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation",
+                authors: ["Min Xiao*", "Jin Li*", "Shoujin Wang", "Yeguang Zhen", "Yishuo Li", "Wenpeng Lu"],
+                venue: "AAAI 2027",
+                badges: [],
+                tldr: "TL;DR: A hierarchical agentic memory framework that integrates cross-hospital clinical knowledge and hospital-specific prescribing patterns for accurate, safe, and locally adaptive medication recommendation."
+            },
+            {
+                title: "RES-MR: Risk-Aware Reasoning for Explainable and Safe Medication Recommendation",
+                authors: ["Cong Wang*", "Jin Li*", "Shoujin Wang", "Yishuo Li", "Huilin Gu", "Wenpeng Lu"],
+                venue: "SIGIR 2026",
+                badges: [{ text: "CORE A*", type: "core-a-star" }],
+                tldr: "TL;DR: A risk-aware medication recommendation framework that uses a two-stage LLM training paradigm to generate verifiable clinical explanations while dynamically balancing therapeutic efficacy with personalized safety boundaries."
+            },
+            {
+                title: "Steering Diffusion Models Towards Credible Content Recommendation",
+                authors: ["Zhuo Cai", "Shoujin Wang", "Jin Li", "Peilin Zhou", "Victor W. Chu", "Fang Chen", "Tianqing Zhu", "Charu C. Aggarwal"],
+                venue: "ICLR 2026",
+                badges: [{ text: "CORE A*", type: "core-a-star" }],
+                links: [
+                    { text: "Paper", url: "https://openreview.net/pdf?id=gcT2BCGcZJ", type: "paper" },
+                ],
+                tldr: "TL;DR: A novel diffusion-based model tailored for credible content recommendation."
             }
         ]
     },
@@ -230,7 +252,7 @@ function renderPublications() {
             const tldrHtml = paper.tldr ? `<p class="pub-tldr">${paper.tldr}</p>` : '';
 
             html += `
-                <div class="publication-item">
+                <div class="publication-item"${paper.id ? ` id="${paper.id}"` : ''}>
                     <div class="pub-title">${paper.title}</div>
                     <div class="pub-authors">${authorsHtml}${equalContribHtml}</div>
                     <div class="pub-venue">${paper.venue} ${badgesHtml} ${linksHtml}</div>

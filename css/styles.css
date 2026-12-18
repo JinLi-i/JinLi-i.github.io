@@ -116,6 +116,33 @@ a:hover {
     text-decoration: none;
 }
 
+@media (max-width: 900px) {
+    .navbar {
+        padding: var(--spacing-xs) 0;
+    }
+
+    .nav-container {
+        gap: var(--spacing-sm);
+        padding: 0 var(--spacing-sm);
+    }
+
+    .nav-brand {
+        margin-left: 0;
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 0.25rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .nav-link {
+        font-size: inherit;
+        padding: 0.25rem 0;
+    }
+}
+
 /* Layout */
 .container {
     max-width: 1400px;
@@ -222,9 +249,19 @@ a:hover {
     }
 }
 
-.section {
+.section,
+.publication-item[id] {
     scroll-margin-top: 80px;
-    /* Offset for fixed navbar */
+}
+
+@media (max-width: 420px) {
+    .section,
+    .publication-item[id] {
+        scroll-margin-top: 104px;
+    }
+}
+
+.section {
     margin-bottom: var(--spacing-xl);
     border-bottom: 1px solid var(--border-color);
     padding-bottom: var(--spacing-lg);
@@ -263,6 +300,11 @@ a:hover {
 .section-content p {
     margin-bottom: var(--spacing-sm);
     text-align: justify;
+}
+
+#experience p {
+    margin: var(--spacing-xs) 0 0;
+    text-align: left;
 }
 
 /* Publications */
