@@ -80,7 +80,7 @@ const publicationData = [
             {
                 title: "HEM-Med: A Hierarchical Agentic Memory Framework for Safe Multi-Center Medication Recommendation",
                 authors: ["Min Xiao*", "Jin Li*", "Shoujin Wang", "Yeguang Zhen", "Yishuo Li", "Wenpeng Lu"],
-                venue: "AAAI 2027",
+                venue: "BIBM 2026",
                 badges: [],
                 tldr: "TL;DR: A hierarchical agentic memory framework that integrates cross-hospital clinical knowledge and hospital-specific prescribing patterns for accurate, safe, and locally adaptive medication recommendation."
             },
